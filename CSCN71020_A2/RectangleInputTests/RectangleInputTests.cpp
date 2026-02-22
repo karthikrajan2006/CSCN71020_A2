@@ -27,5 +27,48 @@ namespace RectangleInputTests
 			int result = getArea(&length, &width);
 			Assert::AreEqual(28, result);
 		}
+
+		TEST_METHOD(SetLength_ValidInput_LengthUpdated)
+		{
+			int length = 10;
+			setLength(99, &length);
+			Assert::AreEqual(99, length);
+		}
+
+		TEST_METHOD(SetLength_InvalidBelowMin_NoChangeLength)
+		{
+			int length = 10;
+			setLength(0, &length);
+			Assert::AreEqual(10, length);
+		}
+
+
+		TEST_METHOD(SetsLength_InvalidAboveMax_NoChangeLength)
+		{
+			int length = 10;
+			setLength(100, &length);
+			Assert::AreEqual(10, length);
+		}
+
+		TEST_METHOD(SetWidth_ValidInput_WidthUpdated)
+		{
+			int width = 20;
+			setWidth(1, &width);
+			Assert::AreEqual(1, width);
+		}
+
+		TEST_METHOD(SetWidth_InvalidAboveMax_NoChangeWidth)
+		{
+			int width = 20;
+			setWidth(100, &width);
+			Assert::AreEqual(20, width);
+		}
+
+		TEST_METHOD(SetWidth_InvalidBelowMin_NoChangeWidth)
+		{
+			int width = 20;
+			setWidth(0, &width);
+			Assert::AreEqual(20, width);
+		}
 	};
 }
